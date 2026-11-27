@@ -1,0 +1,6 @@
+{
+  "name": "RETRO TREND",
+  "description": "왜 완벽한 디지털 시대에 '빛바랜 아날로그'를 찾을까? — 레트로 트렌드 리서치 보고서 (2026)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
