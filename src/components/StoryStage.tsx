@@ -20,6 +20,12 @@ const TRACK_INSIGHTS: Record<string, string> = {
   'b3-safeguards':
     '레트로는 과거 UI의 전체 복제가 아니라, 현대적 UX 기반 위에 얹는 선택적 경험 레이어다.',
 };
+// The story beats use these visual ids — map them to the same INSIGHT sentences
+TRACK_INSIGHTS['b1-console'] = TRACK_INSIGHTS['b1-fit-checker'];
+TRACK_INSIGHTS['b2-dial'] = TRACK_INSIGHTS['b2-tactile-dial'];
+TRACK_INSIGHTS['b2-polaroid-wait'] = TRACK_INSIGHTS['b2-polaroid'];
+TRACK_INSIGHTS['b3-phone-demo'] = TRACK_INSIGHTS['b3-ux-ab'];
+TRACK_INSIGHTS['b3-breakers'] = TRACK_INSIGHTS['b3-safeguards'];
 
 // 24 uneven old-system step delays (~75ms avg, summing to 1800ms) + 200ms pause when full
 const BOOT_BLOCK_DELAYS_MS = [
@@ -134,9 +140,27 @@ export function StoryStage() {
     setAutoPlay,
     soundEnabled,
     reducedMotion,
+    b3RetroOn,
   } = useRetro();
 
   const beat = STORY_BEATS[beatIndex] ?? STORY_BEATS[0];
+
+  /* Track 3-1: RETRO OFF → modern browser window skin, RETRO ON → classic retro window */
+  const isModernSkin = beat.visual === 'b3-phone-demo' && !b3RetroOn;
+  const [skinFlickerKey, setSkinFlickerKey] = useState(0);
+  const prevRetroOnRef = useRef(b3RetroOn);
+
+  useEffect(() => {
+    document.body.classList.toggle('b3-modern-skin', isModernSkin);
+    return () => document.body.classList.remove('b3-modern-skin');
+  }, [isModernSkin]);
+
+  useEffect(() => {
+    if (beat.visual === 'b3-phone-demo' && b3RetroOn !== prevRetroOnRef.current) {
+      setSkinFlickerKey((k) => k + 1);
+    }
+    prevRetroOnRef.current = b3RetroOn;
+  }, [b3RetroOn, beat.visual]);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -459,9 +483,53 @@ export function StoryStage() {
           <div
             onClick={(e) => e.stopPropagation()}
             style={{ backgroundColor: 'var(--sb-window)', color: 'var(--sb-ink)' }}
-            className="win90-bevel-out sideb-theme-transition relative z-20 grid h-[calc(100vh-140px)] w-[92vw] max-w-[1560px] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden shadow-[0_22px_54px_rgba(0,0,0,0.34)]"
+            className={`win90-bevel-out skin-window sideb-theme-transition relative z-20 grid h-[calc(100vh-140px)] w-[92vw] max-w-[1560px] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden shadow-[0_22px_54px_rgba(0,0,0,0.34)] ${
+              isModernSkin ? 'skin-modern' : ''
+            }`}
           >
-            {/* Row 1 (auto): Navy Title Bar with ▾ ▴ ✕ (✕ returns to Cover Window) */}
+            {/* Track 3-1 skin switch: one-shot CRT scanline flicker over the whole window */}
+            {beat.visual === 'b3-phone-demo' && skinFlickerKey > 0 && !reducedMotion && (
+              <div
+                key={skinFlickerKey}
+                aria-hidden="true"
+                className="skin-crt-flicker pointer-events-none absolute inset-0 z-40"
+              />
+            )}
+
+            {isModernSkin ? (
+              /* Row 1 (auto) — MODERN skin: compact browser chrome (traffic lights · nav · address bar · tab title) */
+              <div className="modern-chrome flex h-10 items-center gap-3 border-b border-[#D9D9DE] bg-[#E9E9EB] px-4 select-none">
+                <div className="flex shrink-0 items-center gap-2" aria-hidden="true">
+                  <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
+                  <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
+                  <span className="h-3 w-3 rounded-full bg-[#28C840]" />
+                </div>
+                <div className="flex shrink-0 items-center gap-2.5 text-[16px] text-[#8A8A90]" aria-hidden="true">
+                  <span>←</span>
+                  <span>→</span>
+                  <span>↻</span>
+                </div>
+                <div className="flex h-7 min-w-0 flex-1 items-center justify-center rounded-lg border border-[#A9C8F5] bg-[#FFFFFF] px-3 text-[14px] text-[#3A3A3F] shadow-[0_0_0_2px_rgba(64,140,255,0.15)]">
+                  <span className="truncate">https://retro-report.kr/side-b/3-1</span>
+                </div>
+                <span className="hidden max-w-[34%] shrink-0 truncate rounded-t-lg border border-b-0 border-[#D9D9DE] bg-[#FFFFFF] px-3 py-1 text-[14px] font-semibold text-[#111111] lg:inline-block">
+                  {beat.windowTitle}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playDialClick(soundEnabled);
+                    goToSideBPlaylist();
+                  }}
+                  aria-label="커버 창(플레이리스트)으로 돌아가기"
+                  title="커버 창으로 돌아가기"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[16px] text-[#55555A] hover:bg-black/5"
+                >
+                  ✕
+                </button>
+              </div>
+            ) : (
+            /* Row 1 (auto): Navy Title Bar with ▾ ▴ ✕ (✕ returns to Cover Window) */
             <div
               style={{
                 backgroundColor: 'var(--sb-titlebar)',
@@ -502,6 +570,7 @@ export function StoryStage() {
                 </button>
               </div>
             </div>
+            )}
 
             {/* Row 2 (minmax(0, 1fr)): Single-Screen Window Content — Zero Vertical Scroll */}
             <div className="min-h-0 overflow-hidden p-3 sm:p-3.5">

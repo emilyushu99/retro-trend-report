@@ -65,7 +65,7 @@ export const CHAPTER_JUMPS: ChapterJumpItem[] = [
   { id: 'a4', side: 'SIDE A', code: 'A4', title: '여섯 가지 힘이 이 흐름을 민다', startBeat: 9 },
   { id: 'flip', side: 'FLIP', code: 'SIDE B', title: '커버 · MP3 트랙 목록', startBeat: 13 },
   { id: 'track-1', side: 'SIDE B', code: '01', title: '언제 쓸까 — Fit Checker', startBeat: 14 },
-  { id: 'track-2', side: 'SIDE B', code: '02', title: '3가지 원칙 — Tangible · Meaningful Process · Expressive', startBeat: 15 },
+  { id: 'track-2', side: 'SIDE B', code: '02', title: '3가지 인사이트 — Tactile Feedback · Meaningful Process · Aesthetic Personalization', startBeat: 15 },
   { id: 'track-3', side: 'SIDE B', code: '03', title: '켜야 할 때, 끄야 할 때 — RETRO ON/OFF · UX 안전장치', startBeat: 18 },
   { id: 'track-4', side: 'SIDE B', code: '04', title: '영수증 · 결론', startBeat: 20 },
 ];
@@ -445,7 +445,7 @@ export const STORY_BEATS: StoryBeat[] = [
     drawerTitle: 'SIDE B 플레이리스트',
     drawerPoints: [
       { text: '트랙 1에서 세 가지 질문으로 레트로 적용 적합도를 먼저 판별한다.', refIds: [21, 22] },
-      { text: '트랙 2에서 3가지 레트로 UX 원칙을 하나씩 직접 만져 보고, 트랙 3에서 ON/OFF와 UX 안전장치를 실험한다.' },
+      { text: '트랙 2에서 3가지 레트로 UX 인사이트를 하나씩 직접 만져 보고, 트랙 3에서 ON/OFF와 UX 안전장치를 실험한다.' },
       { text: '마지막 트랙 4에서 당신의 실제 체험 기록이 인쇄된 영수증과 최종 결론을 확인한다.' },
     ],
   },
@@ -469,22 +469,22 @@ export const STORY_BEATS: StoryBeat[] = [
     ],
   },
 
-  // ─── TRACK 2: 3가지 원칙 (Beats 15–17) ───
+  // ─── TRACK 2: 3가지 인사이트 (Beats 15–17) ───
   {
     index: 15,
     chapter: 'track-2',
     side: 'SIDE B',
     trackTag: 'TRACK 2-1',
-    windowTitle: 'TRACK 2-1 · Tangible Interaction',
+    windowTitle: 'TRACK 2-1 · Tactile Feedback',
     routeHash: '#/side-b/2-1',
-    nowPlaying: 'TRACK 2-1 · Tangible Interaction',
-    narrationLines: ['2-1. Tangible Interaction', '돌리고 누르는 손끝의 감각.'],
+    nowPlaying: 'TRACK 2-1 · Tactile Feedback',
+    narrationLines: ['2-1. Tactile Feedback', '돌리고 누르는 손끝의 감각.'],
     visual: 'b2-dial',
-    drawerTitle: '원칙 2-1 · Tangible Interaction',
+    drawerTitle: '인사이트 2-1 · Tactile Feedback',
     drawerPoints: [
       { text: 'AI가 만든 매끈한 완벽함이 가짜처럼 느껴질 때 물리적 저항감과 클릭감이 실재감을 회복한다.', refIds: [4, 11] },
       { text: '기록·창작·탐색 조작에 가장 적합하며, 마우스와 키보드·숫자 입력 대안을 함께 둔다.' },
-      { text: '이 사이트의 클릭 휠과 다이얼 자체가 Tangible Interaction의 적용 예시다.' },
+      { text: '이 사이트의 클릭 휠과 다이얼 자체가 Tactile Feedback의 적용 예시다.' },
     ],
   },
   {
@@ -497,7 +497,7 @@ export const STORY_BEATS: StoryBeat[] = [
     nowPlaying: 'TRACK 2-2 · Meaningful Process',
     narrationLines: ['2-2. Meaningful Process', '기다림을 즐기되 건너뛸 수 있게.'],
     visual: 'b2-polaroid-wait',
-    drawerTitle: '원칙 2-2 · Meaningful Process',
+    drawerTitle: '인사이트 2-2 · Meaningful Process',
     drawerPoints: [
       { text: '즉각적인 피드 과부하 대신 현상·전환 같은 짧은 리추얼이 기대감과 통제감을 되살린다.', refIds: [1, 18] },
       { text: '급하지 않은 소통·회상·수집 과업에 적합하며, 반복 사용 시 지루하지 않게 3초 이내로 설계한다.' },
@@ -509,12 +509,12 @@ export const STORY_BEATS: StoryBeat[] = [
     chapter: 'track-2',
     side: 'SIDE B',
     trackTag: 'TRACK 2-3',
-    windowTitle: 'TRACK 2-3 · Expressive Aesthetics',
+    windowTitle: 'TRACK 2-3 · Aesthetic Personalization',
     routeHash: '#/side-b/2-3',
-    nowPlaying: 'TRACK 2-3 · Expressive Aesthetics',
-    narrationLines: ['2-3. Expressive Aesthetics', '질감은 조절하고 글자는 선명하게.'],
+    nowPlaying: 'TRACK 2-3 · Aesthetic Personalization',
+    narrationLines: ['2-3. Aesthetic Personalization', '질감은 조절하고 글자는 선명하게.'],
     visual: 'b2-grain-slider',
-    drawerTitle: '원칙 2-3 · Expressive Aesthetics',
+    drawerTitle: '인사이트 2-3 · Aesthetic Personalization',
     drawerPoints: [
       { text: '획일화된 미학과 인상 관리 피로 속에서 거친 질감과 색감은 나만의 개성을 표현하는 수단이 된다.', refIds: [6, 10] },
       { text: '프로필·사진·꾸미기 영역에 적합하며, 사용자가 직접 강도를 조절하거나 기본으로 되돌릴 수 있어야 한다.' },

@@ -65,9 +65,9 @@ export const CHAPTERS: ChapterNavItem[] = [
   {
     id: 'ch-08',
     number: '08',
-    shortTitle: '레트로 UX 디자인 원칙',
-    fullTitle: '레트로 UX 디자인 원칙',
-    summary: 'Tangible Interaction · Meaningful Process · Expressive Aesthetics 3대 원칙과 컬러 팔레트 (Part 2에서 업데이트 예정).',
+    shortTitle: '레트로 UX 디자인 인사이트',
+    fullTitle: '레트로 UX 디자인 인사이트',
+    summary: 'Tactile Feedback · Meaningful Process · Aesthetic Personalization 3가지 인사이트와 컬러 팔레트 (Part 2에서 업데이트 예정).',
     isPartTwo: true,
   },
   {
@@ -468,9 +468,9 @@ export const NOSTALGIA_ANEMOIA_CONTENT = {
   headline: 'Nostalgia vs Anemoia',
   subtitle: 'Time Capsule Sorter — 기억하는 레트로와 발견하는 레트로',
   steps: [
-    { num: 1, label: 'STEP 1 / 3 · 분류하기', principle: 'Tangible Interaction' },
+    { num: 1, label: 'STEP 1 / 3 · 분류하기', principle: 'Tactile Feedback' },
     { num: 2, label: 'STEP 2 / 3 · 현상하기', principle: 'Meaningful Process' },
-    { num: 3, label: 'STEP 3 / 3 · 비교하기', principle: 'Expressive Aesthetics' },
+    { num: 3, label: 'STEP 3 / 3 · 비교하기', principle: 'Aesthetic Personalization' },
   ],
   objects: [
     { id: 'lp', label: 'LP 레코드', eraHint: '1970s–80s' },
@@ -598,7 +598,7 @@ export const PART_TWO_PLACEHOLDERS = [
   {
     id: 'ch-08',
     number: '08 / 10',
-    title: '레트로 UX 디자인 원칙',
+    title: '레트로 UX 디자인 인사이트',
     componentHint: 'PrinciplesLab',
   },
   {

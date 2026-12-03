@@ -86,7 +86,7 @@ function useCanvasTexture(
  * ────────────────────────────────────────────────────────────────────────── */
 const COVER_LCD_ROWS = [
   '1  언제 쓸까 — Fit Checker',
-  '2  3가지 원칙 — Tangible · Process · Expressive',
+  '2  3가지 인사이트 — Tactile · Process · Personalization',
   '3  켜야 할 때, 꺼야 할 때 — ON/OFF · 안전장치',
   '4  영수증 · 결론',
 ];
@@ -2261,7 +2261,7 @@ export function ReceiptPrinter3D({
       ctx.fillStyle = '#111111';
       ctx.font = '800 44px "Pretendard", sans-serif';
       ctx.fillText('TOTAL: 이 웹사이트 자체가', w / 2, y + 54);
-      ctx.fillText('레트로 원칙의 실험이었습니다.', w / 2, y + 116);
+      ctx.fillText('레트로 인사이트의 실험이었습니다.', w / 2, y + 116);
 
       // Stamp area kept empty while printing; HTML receipt card handles post-tear stamp cleanly
       if (stamped && !torn) {

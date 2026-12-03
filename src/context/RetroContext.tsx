@@ -230,10 +230,10 @@ interface ParsedRoute {
  * Direct SIDE B track routes (zero forced redirect):
  *   #/side-b       -> Beat 13 (SIDE B Cover Window)
  *   #/side-b/1     -> Beat 14 (Track 1: Fit Checker)
- *   #/side-b/2     -> Beat 15 (Track 2-1: Tangible Interaction)
- *   #/side-b/2-1   -> Beat 15 (Track 2-1: Tangible Interaction)
+ *   #/side-b/2     -> Beat 15 (Track 2-1: Tactile Feedback)
+ *   #/side-b/2-1   -> Beat 15 (Track 2-1: Tactile Feedback)
  *   #/side-b/2-2   -> Beat 16 (Track 2-2: Meaningful Process)
- *   #/side-b/2-3   -> Beat 17 (Track 2-3: Expressive Aesthetics)
+ *   #/side-b/2-3   -> Beat 17 (Track 2-3: Aesthetic Personalization)
  *   #/side-b/3     -> Beat 18 (Track 3-1: RETRO ON / OFF)
  *   #/side-b/3-1   -> Beat 18 (Track 3-1: RETRO ON / OFF)
  *   #/side-b/3-2   -> Beat 19 (Track 3-2: UX 안전장치)
@@ -311,6 +311,9 @@ interface RetroContextValue {
   updateB3Record: (key: B3ScenarioKey, patch: Partial<B3ScenarioRecord>) => void;
   b3ActivePreset: B3ScenarioKey;
   setB3ActivePreset: (key: B3ScenarioKey) => void;
+  /** Track 3-1 RETRO switch state (also drives the modern ↔ retro window skin) */
+  b3RetroOn: boolean;
+  setB3RetroOn: React.Dispatch<React.SetStateAction<boolean>>;
   wheelTurnCount: number;
   incrementWheelTurn: (delta?: number) => void;
   dialClickCount: number;
@@ -396,6 +399,7 @@ export function RetroProvider({ children }: { children: React.ReactNode }) {
     payment: {},
   });
   const [b3ActivePreset, setB3ActivePreset] = useState<B3ScenarioKey>('music');
+  const [b3RetroOn, setB3RetroOn] = useState<boolean>(false);
 
   // Real interaction telemetry for Track 4 Receipt (persisted in sessionStorage across routes)
   const [wheelTurnCount, setWheelTurnCount] = useState<number>(saved?.wheelTurnCount ?? 0);
@@ -800,6 +804,7 @@ export function RetroProvider({ children }: { children: React.ReactNode }) {
     setSelectedPalette(DEFAULT_RETRO_OS_PALETTE);
     setB3Records({ music: {}, diary: {}, payment: {} });
     setB3ActivePreset('music');
+    setB3RetroOn(false);
     setWheelTurnCount(0);
     setDialClickCount(0);
     setPolaroidWaitSec(0);
@@ -899,6 +904,8 @@ export function RetroProvider({ children }: { children: React.ReactNode }) {
         updateB3Record,
         b3ActivePreset,
         setB3ActivePreset,
+        b3RetroOn,
+        setB3RetroOn,
         wheelTurnCount,
         incrementWheelTurn,
         dialClickCount,

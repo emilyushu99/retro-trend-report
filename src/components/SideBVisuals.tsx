@@ -83,7 +83,7 @@ const SIDE_B_PLAYLIST = [
   {
     num: '2',
     code: 'TRACK 02',
-    title: '3가지 원칙 — Tangible · Process · Expressive',
+    title: '3가지 인사이트 — Tactile · Process · Personalization',
     targetBeat: 15,
   },
   {
@@ -1527,7 +1527,12 @@ function TangibleDialDemo() {
       <div className="flex h-full min-h-0 min-w-0 flex-col justify-center gap-3 overflow-hidden text-left">
         <div className="space-y-3">
           <div>
-            <h1 className="text-[clamp(22px,2.8vh,32px)] font-bold leading-snug">2-1. Tangible Interaction</h1>
+            <p style={{ color: 'var(--sb-accent)' }} className="text-[clamp(14px,1.8vh,17px)] font-bold tracking-wide">
+              <span className="font-pixel">INSIGHT 1</span> · Tactile Feedback · 촉각적 피드백
+            </p>
+            <h1 className="mt-1 text-[clamp(22px,2.8vh,32px)] font-bold leading-snug">
+              물리적 단계감은 화면을 보지 않아도 상태를 전달한다.
+            </h1>
             <p style={{ color: 'var(--sb-muted)' }} className="mt-1 text-[clamp(16px,2vh,21px)] font-semibold">
               걸림 없는 평면 슬라이더와 10단계 다이얼을 직접 비교해 보세요.
             </p>
@@ -1797,6 +1802,9 @@ function MeaningfulProcessDemo() {
       {/* RIGHT COLUMN: Photo Swap + Modern 1,248 Gallery + Reflection */}
       <div className="flex h-full min-h-0 min-w-0 flex-col justify-center gap-2.5 overflow-hidden text-left">
         <div className="space-y-2.5">
+          <p style={{ color: 'var(--sb-accent)' }} className="text-[clamp(14px,1.8vh,17px)] font-bold tracking-wide">
+            <span className="font-pixel">INSIGHT 2</span> · Meaningful Process · 의미 있는 과정
+          </p>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h1 className="text-[clamp(22px,2.8vh,32px)] font-bold leading-snug">2-2. Meaningful Process</h1>
             <input
@@ -2145,8 +2153,16 @@ function PaletteLabDemo() {
         </div>
       </div>
 
-      {/* RIGHT COLUMN: Active Palette Swatches + Contrast + Sample Photo */}
+      {/* RIGHT COLUMN: Insight header + Active Palette Swatches + Contrast + Sample Photo */}
       <div className="flex h-full min-h-0 min-w-0 flex-col justify-between gap-2.5 overflow-hidden text-left">
+        <div className="shrink-0">
+          <p style={{ color: 'var(--sb-accent)' }} className="text-[clamp(14px,1.8vh,17px)] font-bold tracking-wide">
+            <span className="font-pixel">INSIGHT 3</span> · Aesthetic Personalization · 미적 개인화
+          </p>
+          <h2 className="mt-1 text-[clamp(18px,2.3vh,26px)] font-bold leading-snug">
+            사용자가 직접 고른 레트로 미감은 표현이 되고, 대비가 유지될 때 사용성도 지켜진다.
+          </h2>
+        </div>
         <div
           style={{ backgroundColor: 'var(--sb-surface)', color: 'var(--sb-ink)' }}
           className="win90-bevel-in sideb-theme-transition shrink-0 space-y-2 p-3.5"
@@ -3252,9 +3268,15 @@ function RetroOnOffDemo() {
     updateB3Record,
     soundEnabled,
     reducedMotion,
+    b3RetroOn: retroOn,
+    setB3RetroOn: setRetroOn,
   } = useRetro();
 
-  const [retroOn, setRetroOn] = useState<boolean>(false);
+  // Every visit to Track 3-1 starts in RETRO OFF (modern window skin), as before.
+  useEffect(() => {
+    setRetroOn(false);
+  }, [setRetroOn]);
+
   const [flickerKey, setFlickerKey] = useState<number>(0);
   const [phoneHovered, setPhoneHovered] = useState<boolean>(false);
   const [phoneFocused, setPhoneFocused] = useState<boolean>(false);
@@ -4463,7 +4485,7 @@ function UxSafetyThrottleDemo() {
             {/* Safety ON confirmation ribbon */}
             {safetyOn && (
               <div className="absolute right-2.5 bottom-2.5 z-20 rounded border-2 border-white bg-[#2B623B] px-3 py-1 text-[14px] font-bold text-white shadow">
-                🛡 레트로 질감 {level}% 유지 · UX 5원칙 보호 중
+                🛡 레트로 질감 {level}% 유지 · UX 5가지 핵심 가치 보호 중
               </div>
             )}
           </div>
@@ -4608,7 +4630,7 @@ function downloadReceiptPng(lines: ReceiptLineItem[]) {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#111111';
   ctx.font = '800 34px "Pretendard", sans-serif';
-  ctx.fillText('TOTAL: 이 웹사이트 자체가 레트로 원칙의 실험이었습니다.', canvas.width / 2, y + 54);
+  ctx.fillText('TOTAL: 이 웹사이트 자체가 레트로 인사이트의 실험이었습니다.', canvas.width / 2, y + 54);
   ctx.fillStyle = '#C36E3F';
   ctx.font = '800 38px "Pretendard", sans-serif';
   ctx.fillText(CLOSING_LINE_TEXT, canvas.width / 2, y + 124);
@@ -4744,12 +4766,12 @@ function Track4MergedEnding() {
       {
         left: '클릭 휠을 돌린 횟수',
         right: wheelTurnCount > 0 ? `${wheelTurnCount}회` : '건너뜀',
-        tag: 'Tangible Interaction',
+        tag: 'Tactile Feedback',
       },
       {
         left: '다이얼 딸깍',
         right: dialClickCount > 0 ? `${dialClickCount}번` : '건너뜀',
-        tag: 'Tangible Interaction',
+        tag: 'Tactile Feedback',
       },
       {
         left: '폴라로이드 기다린 시간',
@@ -4762,7 +4784,7 @@ function Track4MergedEnding() {
       {
         left: '선택한 팔레트',
         right: selectedPalette.name,
-        tag: 'Expressive Aesthetics',
+        tag: 'Aesthetic Personalization',
       },
       {
         left: '내 레트로 타입',
@@ -4998,7 +5020,7 @@ function Track4MergedEnding() {
 
                 {/* TOTAL Summary */}
                 <p className="text-center text-[0.9375rem] font-bold leading-snug text-[#111111]">
-                  TOTAL: 이 웹사이트 자체가 레트로 원칙의 실험이었습니다.
+                  TOTAL: 이 웹사이트 자체가 레트로 인사이트의 실험이었습니다.
                 </p>
 
                 {/* Dedicated Empty Space at Bottom for Red Round Stamp (NEVER overlaps text!) */}

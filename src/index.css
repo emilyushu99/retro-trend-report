@@ -145,7 +145,7 @@
   font-family: "Galmuri11", "Galmuri9", "Galmuri Fallback", "Helvetica Neue", Helvetica, sans-serif;
 }
 
-/* Handwriting font for 2000s paper diary (다꾸) entries */
+/* Handwriting font for 2000s paper diary (雼り靖) entries */
 .font-handwriting {
   font-family: "Nanum Pen Script", "Pretendard Variable", "Pretendard", cursive;
 }
@@ -227,7 +227,7 @@
   background-position: 0 0, 2px 3px;
 }
 
-/* ─── OLD-SYSTEM RETRO OS SIDE B UTILITIES ─── */
+/* 鈹€鈹€鈹€ OLD-SYSTEM RETRO OS SIDE B UTILITIES 鈹€鈹€鈹€ */
 .sideb-theme-transition {
   transition: background-color 600ms ease, color 600ms ease, border-color 600ms ease;
 }
@@ -391,5 +391,98 @@
   .animate-crt-flicker,
   .animate-glitch-entry {
     animation: none !important;
+  }
+}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲 Track 3-1: RETRO OFF 鈫� ON window skin (modern browser 鈫� classic retro) 鈺愨晲鈺愨晲鈺愨晲鈺愨晲 */
+.skin-window,
+.skin-window .win90-bevel-in,
+.skin-window .win90-bevel-out,
+.skin-window .win90-btn {
+  transition:
+    border-radius 450ms ease,
+    border-color 450ms ease,
+    border-width 450ms ease,
+    box-shadow 450ms ease,
+    background-color 450ms ease,
+    color 450ms ease,
+    transform 80ms ease;
+}
+
+.skin-modern {
+  --sb-window: #FFFFFF;
+  --sb-surface: #F7F7F8;
+  --sb-btn: #F2F2F4;
+  --sb-btn-ink: #111111;
+  --sb-ink: #111111;
+  --sb-muted: #6B6B70;
+  --sb-accent: #C36E3F;
+  --sb-accent-ink: #FFFFFF;
+  --sb-titlebar: #E9E9EB;
+  --sb-titlebar-ink: #111111;
+}
+
+.skin-modern.win90-bevel-out {
+  border: 1px solid #D9D9DE;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+}
+
+.skin-modern .win90-bevel-out,
+.skin-modern .win90-bevel-in {
+  border: 1px solid #E3E3E8;
+  border-radius: 12px;
+}
+
+.skin-modern .win90-btn {
+  border: 1px solid #DADAE0;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.skin-modern .win90-btn:active,
+.skin-modern .win90-btn-pressed {
+  border: 1px solid #CFCFD6;
+  transform: translateY(1px);
+}
+
+.skin-modern .font-pixel {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+/* Desktop behind the window turns light neutral grey while the modern skin is active */
+body.b3-modern-skin {
+  --sb-desktop: #F2F2F4;
+  --sb-desktop-ink: #111111;
+}
+
+body.b3-modern-skin .retro-os-dither {
+  background-image: none;
+}
+
+/* One-shot CRT scanline flicker when the skin switches */
+.skin-crt-flicker {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    rgba(255, 255, 255, 0.08);
+  animation: skin-crt-flicker 500ms steps(1, end) forwards;
+}
+
+@keyframes skin-crt-flicker {
+  0% { opacity: 0.9; }
+  15% { opacity: 0.2; }
+  30% { opacity: 0.75; }
+  45% { opacity: 0.1; }
+  60% { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-window,
+  .skin-window .win90-bevel-in,
+  .skin-window .win90-bevel-out,
+  .skin-window .win90-btn {
+    transition-duration: 150ms;
   }
 }
