@@ -86,7 +86,7 @@ function useCanvasTexture(
  * ────────────────────────────────────────────────────────────────────────── */
 const COVER_LCD_ROWS = [
   '1  언제 쓸까 — Fit Checker',
-  '2  3가지 인사이트 — Tactile · Process · Personalization',
+  '2  3가지 인사이트 — Tangible · Process · Analog',
   '3  켜야 할 때, 꺼야 할 때 — ON/OFF · 안전장치',
   '4  영수증 · 결론',
 ];

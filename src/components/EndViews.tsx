@@ -279,8 +279,8 @@ export function FullReportView() {
               선택적으로 적용한다.
             </p>
             <p>
-              Modern UX Foundation(기본 사용성·접근성·명확성·안정성·사용자 통제) 위에 Tactile
-              Feedback, Meaningful Process, Aesthetic Personalization 세 가지 인사이트를 상황에 맞게
+              Modern UX Foundation(기본 사용성·접근성·명확성·안정성·사용자 통제) 위에 Tangible
+              Engagement, Meaningful Process, Analog-inspired Aesthetics 세 가지 인사이트를 상황에 맞게
               결합할 때, 레트로는 불완전함 속에서 진정성을 발견하는 현대적 경험으로 완성된다.
             </p>
           </section>

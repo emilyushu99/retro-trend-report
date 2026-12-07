@@ -83,7 +83,7 @@ const SIDE_B_PLAYLIST = [
   {
     num: '2',
     code: 'TRACK 02',
-    title: '3가지 인사이트 — Tactile · Process · Personalization',
+    title: '3가지 인사이트 — Tangible · Process · Analog',
     targetBeat: 15,
   },
   {
@@ -1528,7 +1528,7 @@ function TangibleDialDemo() {
         <div className="space-y-3">
           <div>
             <p style={{ color: 'var(--sb-accent)' }} className="text-[clamp(14px,1.8vh,17px)] font-bold tracking-wide">
-              <span className="font-pixel">INSIGHT 1</span> · Tactile Feedback · 촉각적 피드백
+              <span className="font-pixel">INSIGHT 1</span> · Tangible Engagement · 촉각적 관여
             </p>
             <h1 className="mt-1 text-[clamp(22px,2.8vh,32px)] font-bold leading-snug">
               물리적 단계감은 화면을 보지 않아도 상태를 전달한다.
@@ -2157,7 +2157,7 @@ function PaletteLabDemo() {
       <div className="flex h-full min-h-0 min-w-0 flex-col justify-between gap-2.5 overflow-hidden text-left">
         <div className="shrink-0">
           <p style={{ color: 'var(--sb-accent)' }} className="text-[clamp(14px,1.8vh,17px)] font-bold tracking-wide">
-            <span className="font-pixel">INSIGHT 3</span> · Aesthetic Personalization · 미적 개인화
+            <span className="font-pixel">INSIGHT 3</span> · Analog-inspired Aesthetics · 아날로그 차용 미학
           </p>
           <h2 className="mt-1 text-[clamp(18px,2.3vh,26px)] font-bold leading-snug">
             사용자가 직접 고른 레트로 미감은 표현이 되고, 대비가 유지될 때 사용성도 지켜진다.
@@ -4766,12 +4766,12 @@ function Track4MergedEnding() {
       {
         left: '클릭 휠을 돌린 횟수',
         right: wheelTurnCount > 0 ? `${wheelTurnCount}회` : '건너뜀',
-        tag: 'Tactile Feedback',
+        tag: 'Tangible Engagement',
       },
       {
         left: '다이얼 딸깍',
         right: dialClickCount > 0 ? `${dialClickCount}번` : '건너뜀',
-        tag: 'Tactile Feedback',
+        tag: 'Tangible Engagement',
       },
       {
         left: '폴라로이드 기다린 시간',
@@ -4784,7 +4784,7 @@ function Track4MergedEnding() {
       {
         left: '선택한 팔레트',
         right: selectedPalette.name,
-        tag: 'Aesthetic Personalization',
+        tag: 'Analog-inspired Aesthetics',
       },
       {
         left: '내 레트로 타입',
